@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NulByte — Agence de développement web</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#FDFCFF;
+  --surface:#F6F3FC;
+  --surface-2:#EEE8FA;
+  --border:#E2DAF5;
+  --border-soft:#EDE7F9;
+  --purple:#7C4DFF;
+  --purple-deep:#5A32C9;
+  --purple-soft:#C9B8FF;
+  --text-primary:#1C1730;
+  --text-muted:#6B6580;
+  --text-dim:#9A93AC;
+
+  --term-bg:#170F26;
+  --term-surface:#20152F;
+  --term-border:#33254B;
+
+  --font-mono:'JetBrains Mono', ui-monospace, monospace;
+  --font-body:'Inter', sans-serif;
+  --max:1160px;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text-primary);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(124,77,255,0.08), transparent 42%),
+    radial-gradient(circle at 90% 88%, rgba(124,77,255,0.06), transparent 40%);
+  pointer-events:none;
+  z-index:0;
+}
+a{color:inherit; text-decoration:none;}
+img,svg{display:block;}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+:focus-visible{outline:2px solid var(--purple); outline-offset:3px;}
+
+.eyebrow{
+  font-family:var(--font-mono);
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:0.04em;
+  color:var(--purple-deep);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:18px;
+}
+.eyebrow::before{
+  content:"";
+  width:18px; height:1px;
+  background:var(--purple);
+  opacity:0.7;
+}
+
+/* NAV */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(253,252,255,0.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border-soft);
+}
+nav{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:20px 32px;
+  max-width:var(--max); margin:0 auto;
+}
+.logo{
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:19px;
+  letter-spacing:-0.01em;
+  display:flex; align-items:center; gap:2px;
+}
+.logo .null{color:var(--text-primary);}
+.logo .byte{color:var(--purple);}
+.logo .cursor{
+  width:9px; height:18px;
+  background:var(--purple);
+  margin-left:4px;
+  animation:blink 1.1s step-end infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+.navlinks{display:flex; gap:36px; font-size:14.5px; color:var(--text-muted);}
+.navlinks a{transition:color .2s;}
+.navlinks a:hover{color:var(--text-primary);}
+.nav-cta{
+  font-family:var(--font-mono);
+  font-size:13.5px; font-weight:600;
+  padding:10px 18px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--text-primary);
+  transition:border-color .2s, background .2s;
+}
+.nav-cta:hover{border-color:var(--purple); background:var(--surface-2);}
+
+/* HERO */
+.hero{
+  padding:90px 0 100px;
+  position:relative; z-index:1;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.05fr 0.95fr;
+  gap:64px;
+  align-items:center;
+}
+.hero h1{
+  font-family:var(--font-mono);
+  font-size:46px;
+  line-height:1.18;
+  font-weight:700;
+  letter-spacing:-0.01em;
+  margin-bottom:22px;
+}
+.hero h1 .accent{color:var(--purple);}
+.hero p{
+  color:var(--text-muted);
+  font-size:16.5px;
+  max-width:460px;
+  margin-bottom:34px;
+}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:36px;}
+.btn-primary{
+  font-family:var(--font-mono);
+  font-weight:600; font-size:14.5px;
+  padding:14px 22px;
+  background:var(--purple);
+  color:#fff;
+  border-radius:7px;
+  display:inline-flex; align-items:center; gap:8px;
+  transition:transform .2s, box-shadow .2s, background .2s;
+}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(124,77,255,0.28); background:var(--purple-deep);}
+.btn-secondary{
+  font-family:var(--font-mono);
+  font-weight:600; font-size:14.5px;
+  padding:14px 22px;
+  border:1px solid var(--border);
+  border-radius:7px;
+  color:var(--text-primary);
+  transition:border-color .2s;
+}
+.btn-secondary:hover{border-color:var(--purple);}
+.hero-stats{display:flex; gap:34px;}
+.hstat b{font-family:var(--font-mono); font-size:22px; color:var(--text-primary); display:block;}
+.hstat span{font-size:12.5px; color:var(--text-dim);}
+
+/* TERMINAL (kept dark for contrast against the light page) */
+.terminal{
+  background:var(--term-bg);
+  border:1px solid var(--term-border);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 30px 60px -20px rgba(90,50,201,0.25);
+}
+.term-bar{
+  display:flex; align-items:center; gap:8px;
+  padding:13px 16px;
+  border-bottom:1px solid var(--term-border);
+  background:var(--term-surface);
+}
+.term-dot{width:10px; height:10px; border-radius:50%;}
+.term-dot:nth-child(1){background:#4A4160;}
+.term-dot:nth-child(2){background:var(--purple-soft); opacity:0.7;}
+.term-dot:nth-child(3){background:var(--purple); opacity:0.8;}
+.term-path{
+  font-family:var(--font-mono); font-size:12px; color:#8A7FA8;
+  margin-left:8px;
+}
+.term-body{
+  padding:22px 20px;
+  font-family:var(--font-mono);
+  font-size:13.5px;
+  min-height:260px;
+}
+.term-line{display:flex; gap:14px; margin-bottom:9px; opacity:0; animation:reveal .4s forwards;}
+.term-num{color:#5C5177; width:18px; text-align:right; user-select:none;}
+.term-code{color:#C4BADB;}
+.term-code .kw{color:var(--purple-soft);}
+.term-code .str{color:#FFC98A;}
+.term-code .fn{color:#8FD8C9;}
+.term-caret{
+  display:inline-block; width:7px; height:14px; background:var(--purple-soft);
+  vertical-align:middle; margin-left:2px; animation:blink 1s step-end infinite;
+}
+@keyframes reveal{to{opacity:1;}}
+
+/* SECTION SHELL */
+section{padding:100px 0; position:relative; z-index:1;}
+.section-head{max-width:560px; margin-bottom:56px;}
+.section-head h2{
+  font-family:var(--font-mono);
+  font-size:30px;
+  font-weight:700;
+  letter-spacing:-0.01em;
+}
+.section-head p{color:var(--text-muted); margin-top:14px; font-size:15.5px;}
+.divider{border-bottom:1px solid var(--border-soft);}
+
+/* SERVICES */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1px;
+  background:var(--border-soft);
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  overflow:hidden;
+}
+.service-card{
+  background:var(--bg);
+  padding:32px 26px;
+  transition:background .25s;
+}
+.service-card:hover{background:var(--surface);}
+.service-addr{
+  font-family:var(--font-mono);
+  font-size:11.5px;
+  color:var(--text-dim);
+  margin-bottom:18px;
+}
+.service-icon{
+  width:38px; height:38px;
+  margin-bottom:20px;
+  color:var(--purple);
+}
+.service-card:nth-child(2n) .service-icon{color:var(--purple-deep);}
+.service-card h3{font-size:16.5px; font-weight:600; margin-bottom:10px;}
+.service-card p{font-size:14px; color:var(--text-muted);}
+
+/* PROCESS */
+.process{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  position:relative;
+}
+.process::before{
+  content:"";
+  position:absolute; top:19px; left:0; right:0; height:1px;
+  background:var(--border);
+}
+.proc-step{position:relative; padding-right:20px;}
+.proc-dot{
+  width:38px; height:38px;
+  border-radius:50%;
+  background:var(--surface);
+  border:1px solid var(--border);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:12px; font-weight:700;
+  color:var(--purple);
+  position:relative; z-index:1;
+  margin-bottom:22px;
+}
+.proc-step:nth-child(2n) .proc-dot{color:var(--purple-deep);}
+.proc-step h4{font-size:15.5px; font-weight:600; margin-bottom:8px;}
+.proc-step p{font-size:13.5px; color:var(--text-muted);}
+
+/* WORK */
+.work-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.work-card{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:12px;
+  padding:26px;
+  transition:border-color .25s, transform .25s, box-shadow .25s;
+}
+.work-card:hover{border-color:var(--purple-soft); transform:translateY(-3px); box-shadow:0 16px 30px -18px rgba(90,50,201,0.35);}
+.work-top{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:18px;
+}
+.work-tag{
+  font-family:var(--font-mono); font-size:11px; color:var(--text-dim);
+}
+.work-badge{
+  font-family:var(--font-mono); font-size:10.5px; font-weight:600;
+  color:var(--purple-deep);
+  background:var(--surface-2);
+  padding:4px 9px;
+  border-radius:5px;
+}
+.work-card h3{font-size:16.5px; font-weight:600; margin-bottom:8px;}
+.work-card p{font-size:14px; color:var(--text-muted); margin-bottom:18px;}
+.work-stack{display:flex; gap:8px; flex-wrap:wrap;}
+.pill{
+  font-family:var(--font-mono);
+  font-size:11px;
+  padding:5px 10px;
+  border-radius:5px;
+  background:#fff;
+  color:var(--text-muted);
+  border:1px solid var(--border);
+}
+
+/* STACK */
+.stack-row{
+  display:flex; flex-wrap:wrap; gap:12px;
+}
+.stack-pill{
+  font-family:var(--font-mono); font-size:13.5px; font-weight:500;
+  padding:11px 18px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text-muted);
+  transition:color .2s, border-color .2s;
+}
+.stack-pill:hover{color:var(--text-primary); border-color:var(--purple);}
+
+/* CONTACT */
+.contact-box{
+  background:var(--surface);
+  border:1px solid var(--border-soft);
+  border-radius:16px;
+  padding:56px;
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:40px;
+  align-items:center;
+}
+.contact-box h2{font-family:var(--font-mono); font-size:28px; margin-bottom:14px;}
+.contact-box p{color:var(--text-muted); font-size:15.5px; margin-bottom:0;}
+.contact-links{display:flex; flex-direction:column; gap:14px;}
+.contact-link{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:16px 18px;
+  background:#fff;
+  border:1px solid var(--border-soft);
+  border-radius:9px;
+  font-size:14.5px;
+  transition:border-color .2s;
+}
+.contact-link:hover{border-color:var(--purple);}
+.contact-link span:first-child{color:var(--text-muted); font-family:var(--font-mono); font-size:12.5px;}
+.contact-link span:last-child{font-weight:500;}
+
+footer{
+  border-top:1px solid var(--border-soft);
+  padding:36px 0;
+  position:relative; z-index:1;
+}
+.foot-row{
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:16px;
+}
+.foot-row .logo{font-size:16px;}
+.foot-links{display:flex; gap:22px;}
+.foot-links a{font-size:13.5px; color:var(--text-dim); transition:color .2s;}
+.foot-links a:hover{color:var(--text-muted);}
+.foot-copy{font-size:12.5px; color:var(--text-dim); font-family:var(--font-mono);}
+
+@media (max-width:900px){
+  .navlinks{display:none;}
+  .hero-grid{grid-template-columns:1fr; gap:48px;}
+  .hero h1{font-size:34px;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .process{grid-template-columns:repeat(2,1fr); row-gap:36px;}
+  .process::before{display:none;}
+  .work-grid{grid-template-columns:1fr;}
+  .contact-box{grid-template-columns:1fr; padding:34px;}
+  .foot-row{flex-direction:column; align-items:flex-start;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="null">Null</span><span class="byte">Byte</span><span class="cursor"></span></div>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Réalisations</a>
+      <a href="#stack">Stack</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Démarrer un projet</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">0x00 — Agence de développement web</div>
+      <h1>Des sites et applications <span class="accent">qui tiennent la route.</span></h1>
+      <p>NulByte conçoit et développe des produits web sur mesure — du site vitrine à l'application métier — pensés pour être rapides, fiables et faciles à faire évoluer.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Démarrer un projet →</a>
+        <a href="#work" class="btn-secondary">Voir nos réalisations</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>8</b><span>Projets livrés</span></div>
+        <div class="hstat"><b>4.9/5</b><span>Satisfaction client</span></div>
+        <div class="hstat"><b>&lt; 48h</b><span>Délai de réponse</span></div>
+      </div>
+    </div>
+    <div class="terminal">
+      <div class="term-bar">
+        <div class="term-dot"></div><div class="term-dot"></div><div class="term-dot"></div>
+        <span class="term-path">~/nulbyte/nouveau-projet.js</span>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="term-line" style="animation-delay:.1s"><span class="term-num">1</span><span class="term-code"><span class="kw">const</span> client = <span class="fn">definirBesoin</span>(<span class="str">"votre idée"</span>);</span></div>
+        <div class="term-line" style="animation-delay:.5s"><span class="term-num">2</span><span class="term-code"><span class="kw">const</span> design = <span class="fn">concevoir</span>(client);</span></div>
+        <div class="term-line" style="animation-delay:.9s"><span class="term-num">3</span><span class="term-code"><span class="kw">const</span> produit = <span class="fn">developper</span>(design);</span></div>
+        <div class="term-line" style="animation-delay:1.3s"><span class="term-num">4</span><span class="term-code"></span></div>
+        <div class="term-line" style="animation-delay:1.7s"><span class="term-num">5</span><span class="term-code"><span class="fn">livrer</span>(produit); <span class="term-caret"></span></span></div>
+        <div class="term-line" style="animation-delay:2.2s"><span class="term-num">6</span><span class="term-code" style="color:#8FD8C9">// build réussi ✓ 0 erreurs</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">0x01 — Services</div>
+      <h2>Ce qu'on construit pour vous</h2>
+      <p>Quatre pôles de service, un seul objectif : un produit web qui fonctionne, du premier clic à la mise en production.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-addr">0x1000</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4L2 12l6 8M16 4l6 8-6 8"/></svg>
+        <h3>Sites vitrines & e-commerce</h3>
+        <p>Des sites rapides et soignés qui donnent envie de rester — et de commander.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-addr">0x1010</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+        <h3>Applications sur mesure</h3>
+        <p>Outils métier, tableaux de bord et plateformes conçus autour de vos process réels.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-addr">0x1020</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg>
+        <h3>Maintenance & sécurité</h3>
+        <p>Mises à jour, correctifs et surveillance pour garder votre site sain dans la durée.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-addr">0x1030</div>
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <h3>Performance & SEO</h3>
+        <p>Temps de chargement réduits et meilleur référencement pour être trouvé plus vite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">0x02 — Notre process</div>
+      <h2>Comment on travaille ensemble</h2>
+      <p>Quatre étapes claires, du premier échange à la mise en ligne.</p>
+    </div>
+    <div class="process">
+      <div class="proc-step">
+        <div class="proc-dot">01</div>
+        <h4>Cadrage</h4>
+        <p>On discute de vos objectifs, votre public et vos contraintes techniques.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-dot">02</div>
+        <h4>Design</h4>
+        <p>Maquettes et parcours utilisateur validés avec vous avant tout code.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-dot">03</div>
+        <h4>Développement</h4>
+        <p>Intégration, tests et itérations régulières avec des points d'étape.</p>
+      </div>
+      <div class="proc-step">
+        <div class="proc-dot">04</div>
+        <h4>Mise en ligne</h4>
+        <p>Déploiement, formation rapide et accompagnement post-lancement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">0x03 — Réalisations</div>
+      <h2>Des projets récents</h2>
+      <p>Un aperçu de ce qu'on a livré pour des commerces et cabinets locaux.</p>
+    </div>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-top"><span class="work-tag">/projets/01</span><span class="work-badge">2026</span></div>
+        <h3>Épicerie Ferhat</h3>
+        <p>Site e-commerce pour une épicerie fine à Batna : catalogue, panier et livraison locale en ligne.</p>
+        <div class="work-stack"><span class="pill">Next.js</span><span class="pill">Stripe</span></div>
+      </div>
+      <div class="work-card">
+        <div class="work-top"><span class="work-tag">/projets/02</span><span class="work-badge">2025</span></div>
+        <h3>Cabinet Dentaire Amrani</h3>
+        <p>Prise de rendez-vous en ligne et fiche patient simplifiée pour un cabinet à deux praticiens.</p>
+        <div class="work-stack"><span class="pill">React</span><span class="pill">Node.js</span></div>
+      </div>
+      
+      <div class="work-card">
+        <div class="work-top"><span class="work-tag">/projets/04</span><span class="work-badge">2024</span></div>
+        <h3>École Al-Amal</h3>
+        <p>Portail parent/élève : emploi du temps, notes et annonces pour une école privée.</p>
+        <div class="work-stack"><span class="pill">React</span><span class="pill">PostgreSQL</span></div>
+      </div>
+      
+      <div class="work-card">
+        <div class="work-top"><span class="work-tag">/projets/06</span><span class="work-badge">2024</span></div>
+        <h3>Pâtisserie Zellige</h3>
+        <p>Catalogue photo et commande de gâteaux sur mesure avec confirmation par WhatsApp.</p>
+        <div class="work-stack"><span class="pill">HTML/CSS</span><span class="pill">JS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">0x04 — Stack technique</div>
+      <h2>Les outils qu'on maîtrise</h2>
+    </div>
+    <div class="stack-row">
+      <span class="stack-pill">React</span>
+      <span class="stack-pill">Next.js</span>
+      <span class="stack-pill">Vue</span>
+      <span class="stack-pill">Node.js</span>
+      <span class="stack-pill">Python</span>
+      <span class="stack-pill">PostgreSQL</span>
+      <span class="stack-pill">Tailwind CSS</span>
+      <span class="stack-pill">Docker</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <div class="eyebrow">0x05 — Contact</div>
+        <h2>Un projet en tête ?</h2>
+        <p>Écrivez-nous un mot sur ce que vous voulez construire — on revient vers vous sous 48h avec un premier avis concret.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:contact@nulbyte.dev" class="contact-link"><span>EMAIL</span><span>contact@nulbyte.dev</span></a>
+        <a href="tel:+213" class="contact-link"><span>TÉLÉPHONE</span><span>+213 00 00 00 00</span></a>
+        <a href="#" class="contact-link"><span>LINKEDIN</span><span>@nulbyte</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div class="logo"><span class="null">Nul</span><span class="byte">Byte</span></div>
+    <div class="foot-links">
+      <a href="#services">Services</a>
+      <a href="#work">Réalisations</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="foot-copy">© 2026 NulByte — Tous droits réservés</div>
+  </div>
+</footer>
+
+</body>
+</html>
